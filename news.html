@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>News & Events | Iloko Model College</title>
+  <meta name="description" content="Stay updated with the latest news, academic achievements, and upcoming events at Iloko Model College." />
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=Roboto+Serif:ital,opsz,wght@0,8..144,100..900;1,8..144,100..900&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            iloko: {
+              red: '#D91E36',
+              yellow: '#FFDE00',
+              blue: '#D2E5F7',
+              green: '#9ACD32',
+              white: '#FFFFFF',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['"Roboto Serif"', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+  
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
+</head>
+
+<body class="font-sans antialiased text-slate-800 bg-white">
+
+  <!-- Navbar -->
+  <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-white shadow-md py-4">
+    <div class="z-20 relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center">
+        <div class="flex-shrink-0 flex items-center">
+          <a href="/" class="text-2xl font-serif font-bold text-iloko-red">
+            <img src="/images/logo.png" alt="Logo" class="h-10" />
+          </a>
+        </div>
+
+        <div class="hidden lg:flex space-x-8 items-center">
+          <a href="/" class="text-sm font-medium uppercase tracking-wider transition-colors text-slate-700 hover:text-iloko-green">Home</a>
+          <a href="/about" class="text-sm font-medium uppercase tracking-wider transition-colors text-slate-700 hover:text-iloko-green">About Us</a>
+          <a href="/admissions" class="text-sm font-medium uppercase tracking-wider transition-colors text-slate-700 hover:text-iloko-green">Admissions</a>
+          <a href="/academics" class="text-sm font-medium uppercase tracking-wider transition-colors text-slate-700 hover:text-iloko-green">Academics</a>
+          <a href="/gallery" class="text-sm font-medium uppercase tracking-wider transition-colors text-slate-700 hover:text-iloko-green">Gallery</a>
+          <a href="/news.html" class="text-sm font-bold uppercase tracking-wider transition-colors text-iloko-red">News</a>
+          <a href="/contact" class="text-sm font-medium uppercase tracking-wider transition-colors text-slate-700 hover:text-iloko-green">Contact</a>
+        </div>
+        
+        <a href="/admissions/apply" class="hidden lg:flex bg-iloko-red text-white px-6 py-2 rounded-full font-medium hover:bg-slate-900 transition-colors shadow-lg shadow-iloko-red/20">
+          Apply Now
+        </a>
+
+        <div class="lg:hidden flex items-center">
+          <button id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-menu" class="text-iloko-red hover:text-iloko-green focus:outline-none">
+            <i data-lucide="menu" class="w-7 h-7"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-gray-100 shadow-xl absolute w-full left-0 py-4 transition-all duration-300">
+      <div class="px-2 pt-2 pb-6 space-y-1 sm:px-3">
+        <a href="/" class="block px-3 py-3 text-base font-medium border-b border-gray-50 text-slate-700 hover:text-iloko-red hover:bg-slate-50">Home</a>
+        <a href="/about" class="block px-3 py-3 text-base font-medium border-b border-gray-50 text-slate-700 hover:text-iloko-red hover:bg-slate-50">About Us</a>
+        <a href="/admissions" class="block px-3 py-3 text-base font-medium border-b border-gray-50 text-slate-700 hover:text-iloko-red hover:bg-slate-50">Admissions</a>
+        <a href="/academics" class="block px-3 py-3 text-base font-medium border-b border-gray-50 text-slate-700 hover:text-iloko-red hover:bg-slate-50">Academics</a>
+        <a href="/gallery" class="block px-3 py-3 text-base font-medium border-b border-gray-50 text-slate-700 hover:text-iloko-red hover:bg-slate-50">Gallery</a>
+        <a href="/news.html" class="block px-3 py-3 text-base font-bold border-b border-gray-50 text-iloko-red bg-slate-50">News</a>
+        <a href="/contact" class="block px-3 py-3 text-base font-medium border-b border-gray-50 text-slate-700 hover:text-iloko-red hover:bg-slate-50">Contact</a>
+        <div class="mt-6 px-3">
+          <a href="/admissions/apply" class="w-full block text-center bg-iloko-green text-white px-6 py-3 rounded-full font-medium hover:bg-slate-900 transition-colors shadow-md">
+            Apply Now
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="relative bg-slate-900 pt-36 pb-24 overflow-hidden">
+    <div class="absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-iloko-red/35 via-slate-900 to-slate-900"></div>
+    <div class="absolute inset-y-0 right-0 w-1/2 bg-[url('/images/hero-pattern.png')] bg-cover opacity-10 mix-blend-overlay z-0"></div>
+    
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <span class="inline-block bg-iloko-red text-white text-xs uppercase tracking-widest font-bold px-4 py-1.5 rounded-full mb-4 shadow-lg shadow-iloko-red/20">
+        Latest Updates
+      </span>
+      <h1 class="text-4xl sm:text-5xl lg:text-6xl font-serif font-bold text-white mb-6 leading-tight">
+        News & <span class="text-iloko-yellow">Announcements</span>
+      </h1>
+      <p class="text-lg sm:text-xl text-slate-300 max-w-2xl mx-auto font-normal leading-relaxed">
+        Stay connected with the vibrant academic life, community events, achievements, and notices of Iloko Model College.
+      </p>
+    </div>
+  </header>
+
+  <!-- News Directory Section -->
+  <main class="py-16 bg-slate-50 min-h-[60vh]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Search & Filters -->
+      <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-100 mb-12 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <!-- Search Bar -->
+        <div class="relative flex-grow max-w-lg">
+          <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-slate-400">
+            <i data-lucide="search" class="w-5 h-5"></i>
+          </span>
+          <input 
+            type="text" 
+            id="news-search" 
+            placeholder="Search articles by title or content..." 
+            class="w-full pl-11 pr-4 py-3 rounded-full border border-slate-200 focus:outline-none focus:ring-2 focus:ring-iloko-red/20 focus:border-iloko-red transition-all text-sm font-medium placeholder-slate-400"
+          />
+        </div>
+        
+        <!-- Category Filters -->
+        <div class="flex flex-wrap items-center gap-2" id="filter-container">
+          <button 
+            data-category="All" 
+            class="filter-btn px-5 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all bg-iloko-red text-white shadow-md shadow-iloko-red/10 border border-transparent"
+          >
+            All
+          </button>
+          <button 
+            data-category="Academic Achievement" 
+            class="filter-btn px-5 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all bg-white text-slate-600 hover:bg-slate-100 border border-slate-200"
+          >
+            Academics
+          </button>
+          <button 
+            data-category="Competition News" 
+            class="filter-btn px-5 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all bg-white text-slate-600 hover:bg-slate-100 border border-slate-200"
+          >
+            Competitions
+          </button>
+        </div>
+      </div>
+
+      <!-- Articles Grid -->
+      <div id="articles-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Cards injected dynamically via news.js -->
+      </div>
+      
+      <!-- Empty State -->
+      <div id="empty-state" class="hidden flex flex-col items-center justify-center py-20 text-center">
+        <div class="w-16 h-16 bg-slate-100 text-slate-400 rounded-full flex items-center justify-center mb-4">
+          <i data-lucide="info" class="w-8 h-8"></i>
+        </div>
+        <h3 class="text-xl font-bold text-slate-800 mb-2 font-serif">No articles match your criteria</h3>
+        <p class="text-slate-500 text-sm max-w-sm">Try checking your spelling or adjusting your category filter buttons.</p>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <div class="bg-black">
+    <footer class="bg-iloko-red/60 text-white pt-20 pb-10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+          <div class="col-span-1">
+            <img src="/images/logo.png" alt="Logo" class="h-16 mb-4" />
+            <p class="text-slate-300 mb-6 leading-relaxed text-sm">
+              Empowering students to discover their potential through innovative education, character development, and a vibrant community.
+            </p>
+            <div class="flex space-x-4">
+              <a href="https://web.facebook.com/IlokoModel" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-iloko-yellow hover:text-iloko-red transition-all duration-300">
+                <i data-lucide="facebook" class="w-4 h-4"></i>
+              </a>
+              <a href="https://www.instagram.com/iloko_model_college_imc/" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-iloko-yellow hover:text-iloko-red transition-all duration-300">
+                <i data-lucide="instagram" class="w-4 h-4"></i>
+              </a>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="text-lg font-serif font-semibold mb-6 border-b border-white/20 pb-2 inline-block">Quick Links</h3>
+            <ul class="space-y-3 text-sm">
+              <li><a href="/about" class="text-slate-300 hover:text-iloko-yellow transition-colors">About Us</a></li>
+              <li><a href="/admissions" class="text-slate-300 hover:text-iloko-yellow transition-colors">Admissions</a></li>
+              <li><a href="/academics" class="text-slate-300 hover:text-iloko-yellow transition-colors">Academics</a></li>
+              <li><a href="/gallery" class="text-slate-300 hover:text-iloko-yellow transition-colors">Gallery</a></li>
+              <li><a href="/news.html" class="text-slate-300 hover:text-iloko-yellow transition-colors">News & Events</a></li>
+              <li><a href="/contact" class="text-slate-300 hover:text-iloko-yellow transition-colors">Contact</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="text-lg font-serif font-semibold mb-6 border-b border-white/20 pb-2 inline-block">Programs</h3>
+            <ul class="space-y-3 text-sm">
+              <li><a href="/academics" class="text-slate-300 hover:text-iloko-yellow transition-colors">Junior Secondary (JSS)</a></li>
+              <li><a href="/academics" class="text-slate-300 hover:text-iloko-yellow transition-colors">Senior Secondary (SSS)</a></li>
+              <li><a href="/academics" class="text-slate-300 hover:text-iloko-yellow transition-colors">STEM Innovation Hub</a></li>
+              <li><a href="/gallery" class="text-slate-300 hover:text-iloko-yellow transition-colors">Sports & Athletics</a></li>
+              <li><a href="/gallery" class="text-slate-300 hover:text-iloko-yellow transition-colors">Creative Arts</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="text-lg font-serif font-semibold mb-6 border-b border-white/20 pb-2 inline-block">Contact Us</h3>
+            <ul class="space-y-4 text-sm">
+              <li class="flex items-start space-x-3">
+                <i data-lucide="map-pin" class="text-iloko-yellow flex-shrink-0 w-5 h-5 mt-1"></i>
+                <span class="text-slate-300">
+                  Chief Elijah Fasogbon way,<br />
+                  Ijeda road, Iloko-Ijesa,<br />
+                  Osun State, Nigeria
+                </span>
+              </li>
+              <li class="flex items-start space-x-3">
+                <i data-lucide="phone" class="text-iloko-yellow flex-shrink-0 w-5 h-5 mt-1"></i>
+                <div class="flex flex-col text-slate-300">
+                  <a href="tel:+2348033607953" class="hover:text-iloko-yellow transition-colors">Enquiries: +234 803 360 7953</a>
+                  <a href="tel:+2348066067063" class="hover:text-iloko-yellow transition-colors">Admissions: +234 (0) 806 606 7063</a>
+                </div>
+              </li>
+              <li class="flex items-start space-x-3">
+                <i data-lucide="mail" class="text-iloko-yellow flex-shrink-0 w-5 h-5 mt-1"></i>
+                <div class="flex flex-col text-slate-300">
+                  <a href="mailto:ilokomodel.principal@gmail.com" class="hover:text-iloko-yellow transition-colors">info: ilokomodel.principal@gmail.com</a>
+                  <a href="mailto:ilokomodelcol@gmail.com" class="hover:text-iloko-yellow transition-colors">admissions: ilokomodelcol@gmail.com</a>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center text-sm text-slate-400">
+          <p>&copy; 2026 Iloko Model College. All rights reserved.</p>
+          <div class="flex space-x-4 mt-4 md:mt-0">
+            <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+            <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Scripts -->
+  <script src="/newsData.js"></script>
+  <script src="/news.js"></script>
+</body>
+
+</html>
