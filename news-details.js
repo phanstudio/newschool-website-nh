@@ -7,10 +7,11 @@ document.addEventListener('DOMContentLoaded', () => {
     mobileMenuBtn.addEventListener('click', () => {
       const isExpanded = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
       mobileMenuBtn.setAttribute('aria-expanded', !isExpanded);
-      if (isExpanded) {
-        mobileMenu.classList.add('hidden');
-      } else {
-        mobileMenu.classList.remove('hidden');
+      mobileMenu.classList.toggle('hidden');
+      
+      const menuIcon = mobileMenuBtn.querySelector('.material-symbols-outlined');
+      if (menuIcon) {
+        menuIcon.textContent = mobileMenu.classList.contains('hidden') ? 'menu' : 'close';
       }
     });
   }
@@ -29,11 +30,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (mainView) mainView.classList.add('hidden');
     if (notFoundView) notFoundView.classList.remove('hidden');
     document.title = 'News & Events | Iloko Model College';
-    
-    // Render Lucide icons for not-found page
-    if (window.lucide) {
-      window.lucide.createIcons();
-    }
     return;
   }
 
@@ -69,10 +65,10 @@ document.addEventListener('DOMContentLoaded', () => {
       // Dynamic design decoration: Render the third paragraph of "math-champion-osun" as a blockquote
       if (index === 2 && article.id === 'math-champion-osun') {
         const quoteDiv = document.createElement('div');
-        quoteDiv.className = 'my-10 p-6 bg-slate-50 border-l-4 border-iloko-red rounded-r-2xl italic text-slate-700 text-lg md:text-xl font-serif relative';
+        quoteDiv.className = 'my-10 p-6 bg-surface-container-low border-l-4 border-heritage-red rounded-r-lg italic text-on-surface-variant text-lg font-body-md relative';
 
         const quoteChar = document.createElement('span');
-        quoteChar.className = 'absolute -top-4 left-4 text-6xl text-slate-200 font-serif leading-none select-none';
+        quoteChar.className = 'absolute -top-4 left-4 text-6xl text-outline-variant font-headline-xl leading-none select-none opacity-40';
         quoteChar.textContent = '“';
         quoteDiv.appendChild(quoteChar);
 
@@ -84,7 +80,7 @@ document.addEventListener('DOMContentLoaded', () => {
         articleContent.appendChild(quoteDiv);
       } else {
         const p = document.createElement('p');
-        p.className = 'text-slate-700 text-lg leading-relaxed mb-6 font-normal';
+        p.className = 'font-body-md text-on-surface-variant leading-relaxed mb-6';
         p.textContent = paragraph;
         articleContent.appendChild(p);
       }
@@ -94,32 +90,21 @@ document.addEventListener('DOMContentLoaded', () => {
   // Setup Social Sharing links
   const shareUrl = window.location.href;
   const shareFacebook = document.getElementById('share-facebook');
-  const shareTwitter = document.getElementById('share-twitter');
-  const shareLinkedin = document.getElementById('share-linkedin');
   const shareCopyBtn = document.getElementById('share-copy-btn');
 
   if (shareFacebook) {
     shareFacebook.href = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`;
-  }
-  if (shareTwitter) {
-    shareTwitter.href = `https://twitter.com/intent/tweet?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(article.title)}`;
-  }
-  if (shareLinkedin) {
-    shareLinkedin.href = `https://www.linkedin.com/shareArticle?mini=true&url=${encodeURIComponent(shareUrl)}&title=${encodeURIComponent(article.title)}`;
   }
 
   if (shareCopyBtn) {
     shareCopyBtn.addEventListener('click', () => {
       navigator.clipboard.writeText(shareUrl).then(() => {
         // Toggle icon visual feedback safely without alert
-        const linkIcon = shareCopyBtn.querySelector('i');
+        const linkIcon = shareCopyBtn.querySelector('.material-symbols-outlined');
         if (linkIcon) {
-          linkIcon.setAttribute('data-lucide', 'check');
-          if (window.lucide) window.lucide.createIcons();
-          
+          linkIcon.textContent = 'check';
           setTimeout(() => {
-            linkIcon.setAttribute('data-lucide', 'link-2');
-            if (window.lucide) window.lucide.createIcons();
+            linkIcon.textContent = 'link';
           }, 2000);
         }
       });
@@ -135,12 +120,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     otherArticles.forEach(item => {
       const sideCard = document.createElement('a');
-      sideCard.href = `/news-details.html?id=${item.id}`;
+      sideCard.href = `news-details.html?id=${item.id}`;
       sideCard.className = 'flex gap-4 group cursor-pointer';
 
       // Image thumbnail
       const thumb = document.createElement('div');
-      thumb.className = 'w-20 h-20 rounded-xl overflow-hidden flex-shrink-0 relative bg-slate-100';
+      thumb.className = 'w-20 h-20 rounded-lg overflow-hidden flex-shrink-0 relative bg-surface-container border border-outline-variant';
 
       const thumbImg = document.createElement('img');
       thumbImg.src = item.image;
@@ -154,21 +139,21 @@ document.addEventListener('DOMContentLoaded', () => {
       details.className = 'flex flex-col justify-center';
 
       const catSpan = document.createElement('span');
-      catSpan.className = 'text-[10px] font-bold text-iloko-green uppercase tracking-wider mb-1';
+      catSpan.className = 'text-[10px] font-bold text-heritage-red uppercase tracking-wider mb-1';
       catSpan.textContent = item.category;
       details.appendChild(catSpan);
 
       const titleH4 = document.createElement('h4');
-      titleH4.className = 'text-sm font-bold text-slate-800 line-clamp-2 leading-snug group-hover:text-iloko-red transition-colors';
+      titleH4.className = 'text-sm font-bold text-on-surface line-clamp-2 leading-snug group-hover:text-heritage-red transition-colors';
       titleH4.textContent = item.title;
       details.appendChild(titleH4);
 
       const dateSpan = document.createElement('span');
-      dateSpan.className = 'text-[11px] text-slate-500 mt-1 flex items-center gap-1';
+      dateSpan.className = 'text-[11px] text-on-surface-variant mt-1 flex items-center gap-1 font-semibold uppercase tracking-wider';
       
-      const calendarIcon = document.createElement('i');
-      calendarIcon.setAttribute('data-lucide', 'calendar');
-      calendarIcon.className = 'w-3 h-3';
+      const calendarIcon = document.createElement('span');
+      calendarIcon.className = 'material-symbols-outlined text-xs text-heritage-red';
+      calendarIcon.textContent = 'calendar_today';
       dateSpan.appendChild(calendarIcon);
 
       const dateVal = document.createTextNode(` ${item.date}`);
@@ -179,10 +164,5 @@ document.addEventListener('DOMContentLoaded', () => {
 
       sidebarNews.appendChild(sideCard);
     });
-  }
-
-  // Render Lucide icons for elements created dynamically
-  if (window.lucide) {
-    window.lucide.createIcons();
   }
 });

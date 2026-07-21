@@ -7,10 +7,11 @@ document.addEventListener('DOMContentLoaded', () => {
     mobileMenuBtn.addEventListener('click', () => {
       const isExpanded = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
       mobileMenuBtn.setAttribute('aria-expanded', !isExpanded);
-      if (isExpanded) {
-        mobileMenu.classList.add('hidden');
-      } else {
-        mobileMenu.classList.remove('hidden');
+      mobileMenu.classList.toggle('hidden');
+      
+      const menuIcon = mobileMenuBtn.querySelector('.material-symbols-outlined');
+      if (menuIcon) {
+        menuIcon.textContent = mobileMenu.classList.contains('hidden') ? 'menu' : 'close';
       }
     });
   }
@@ -49,12 +50,12 @@ document.addEventListener('DOMContentLoaded', () => {
     filteredNews.forEach(item => {
       // Create article link container
       const linkCard = document.createElement('a');
-      linkCard.href = `/news-details.html?id=${item.id}`;
-      linkCard.className = 'group cursor-pointer block bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 border border-slate-100';
+      linkCard.href = `news-details.html?id=${item.id}`;
+      linkCard.className = 'group cursor-pointer block bg-surface rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 border border-outline-variant card-lift';
 
       // Create image wrapper
       const imageWrapper = document.createElement('div');
-      imageWrapper.className = 'overflow-hidden relative aspect-[4/3] bg-slate-100';
+      imageWrapper.className = 'overflow-hidden relative aspect-[4/3] bg-surface-container-low';
 
       // Image element
       const img = document.createElement('img');
@@ -66,7 +67,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       // Category badge
       const badge = document.createElement('div');
-      badge.className = 'absolute top-4 left-4 bg-iloko-yellow text-iloko-red text-xs font-bold uppercase tracking-wider py-1 px-3 rounded-full shadow-sm';
+      badge.className = 'absolute top-4 left-4 bg-academic-gold/90 backdrop-blur-sm text-white text-[11px] font-label-md uppercase tracking-wider py-1 px-3.5 rounded-lg shadow-md border border-white/20';
       badge.textContent = item.category;
       imageWrapper.appendChild(badge);
 
@@ -78,11 +79,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
       // Date wrapper
       const dateWrapper = document.createElement('div');
-      dateWrapper.className = 'flex items-center gap-2 text-xs text-slate-500 mb-3 font-medium';
+      dateWrapper.className = 'flex items-center gap-2 text-[11px] font-semibold text-on-surface-variant mb-3 uppercase tracking-wider';
       
-      const calendarIcon = document.createElement('i');
-      calendarIcon.setAttribute('data-lucide', 'calendar');
-      calendarIcon.className = 'w-4 h-4 text-iloko-red';
+      const calendarIcon = document.createElement('span');
+      calendarIcon.className = 'material-symbols-outlined text-base text-heritage-red';
+      calendarIcon.textContent = 'calendar_today';
       dateWrapper.appendChild(calendarIcon);
 
       const dateText = document.createElement('span');
@@ -93,27 +94,27 @@ document.addEventListener('DOMContentLoaded', () => {
 
       // Title
       const title = document.createElement('h3');
-      title.className = 'text-xl font-bold font-serif text-slate-900 mb-2 group-hover:text-iloko-green transition-colors leading-snug line-clamp-2';
+      title.className = 'font-headline-lg text-on-surface mb-2 group-hover:text-heritage-red transition-colors leading-snug line-clamp-2';
       title.textContent = item.title;
       infoContainer.appendChild(title);
 
       // Excerpt
       const excerpt = document.createElement('p');
-      excerpt.className = 'text-slate-600 text-sm leading-relaxed line-clamp-3 mb-4';
+      excerpt.className = 'font-body-md text-on-surface-variant leading-relaxed line-clamp-3 mb-4';
       excerpt.textContent = item.excerpt;
       infoContainer.appendChild(excerpt);
 
       // Read More Link row
       const readMoreRow = document.createElement('div');
-      readMoreRow.className = 'flex items-center gap-1.5 text-xs font-bold text-iloko-red group-hover:text-iloko-green transition-colors uppercase tracking-wider';
+      readMoreRow.className = 'flex items-center gap-1.5 font-label-md text-heritage-red group-hover:text-primary transition-colors uppercase tracking-wider';
       
       const readMoreText = document.createElement('span');
       readMoreText.textContent = 'Read Full Article';
       readMoreRow.appendChild(readMoreText);
 
-      const arrowIcon = document.createElement('i');
-      arrowIcon.setAttribute('data-lucide', 'arrow-right');
-      arrowIcon.className = 'w-4 h-4';
+      const arrowIcon = document.createElement('span');
+      arrowIcon.className = 'material-symbols-outlined text-sm group-hover:translate-x-1.5 transition-transform';
+      arrowIcon.textContent = 'arrow_forward';
       readMoreRow.appendChild(arrowIcon);
 
       infoContainer.appendChild(readMoreRow);
@@ -121,11 +122,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
       articlesGrid.appendChild(linkCard);
     });
-
-    // Reinitialize Lucide icons on newly created nodes
-    if (window.lucide) {
-      window.lucide.createIcons();
-    }
   }
 
   // Handle Search Input
@@ -141,13 +137,11 @@ document.addEventListener('DOMContentLoaded', () => {
     btn.addEventListener('click', () => {
       // Remove active classes from all buttons
       filterButtons.forEach(b => {
-        b.classList.remove('bg-iloko-red', 'text-white', 'shadow-md', 'shadow-iloko-red/10', 'border-transparent');
-        b.classList.add('bg-white', 'text-slate-600', 'hover:bg-slate-100', 'border-slate-200');
+        b.className = 'filter-btn px-6 py-2.5 rounded-lg font-label-md uppercase tracking-wider transition-all bg-surface text-on-surface-variant hover:bg-surface-container-high border border-outline-variant';
       });
 
       // Add active classes to current button
-      btn.classList.add('bg-iloko-red', 'text-white', 'shadow-md', 'shadow-iloko-red/10', 'border-transparent');
-      btn.classList.remove('bg-white', 'text-slate-600', 'hover:bg-slate-100', 'border-slate-200');
+      btn.className = 'filter-btn px-6 py-2.5 rounded-lg font-label-md uppercase tracking-wider transition-all bg-heritage-red text-white shadow-md shadow-heritage-red/10 border border-transparent';
 
       activeCategory = btn.getAttribute('data-category');
       renderArticles();
@@ -156,9 +150,4 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Initial render
   renderArticles();
-  
-  // Render Lucide icons for static markup
-  if (window.lucide) {
-    window.lucide.createIcons();
-  }
 });

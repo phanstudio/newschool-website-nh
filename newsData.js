@@ -4,7 +4,7 @@ const newsData = [
     category: "Academic Achievement",
     title: "Iloko Model College Student Emerges as the Best Mathematics Students (Junior Category) in Osun State",
     date: "Jul 12, 2026",
-    image: "/images/news/math-champion.png",
+    image: "assets/1.jpg",
     excerpt: "Oluyemi Iyanuoluwa, a JSS 3 student at Iloko Model College, emerged as the overall winner of the Junior Category of the Mathematics Association of Nigeria (MAN) Olympiad Competition in Osun State, qualifying to represent the state at the national stage.",
     author: "School Administration",
     content: [
@@ -22,7 +22,7 @@ const newsData = [
     category: "Academic Achievement",
     title: "Outstanding Performance at IQ Mathematics and English Competition",
     date: "Jun 10, 2026",
-    image: "/images/home/event-1.png",
+    image: "assets/school.png",
     excerpt: "Our JSS 3 students shone brightly at the state level with three students ranking in the top ten, and advancing to rank within the top 20 nationwide.",
     author: "Academic Committee",
     content: [
@@ -37,7 +37,7 @@ const newsData = [
     category: "Competition News",
     title: "Impressive Showing at Comovit-C Mathematics Competition",
     date: "Jun 15, 2026",
-    image: "/images/home/event-2.png",
+    image: "assets/building2.png",
     excerpt: "Fielding five talented Senior Secondary students at Ilesa Grammar School, four out of our five students successfully qualified for the final round.",
     author: "Science Department",
     content: [
